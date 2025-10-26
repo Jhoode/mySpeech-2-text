@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech to Text Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Speech to Text Converter</h1>
+        <div class="app-container">
+            <div class="controls">
+                <button id="start-btn" class="btn primary">Start Recording</button>
+                <button id="stop-btn" class="btn secondary" disabled>Stop Recording</button>
+                <button id="clear-btn" class="btn secondary">Clear Text</button>
+                <button id="copy-btn" class="btn secondary">Copy Text</button>
+                <button id="save-btn" class="btn primary">Save to S3</button>
+            </div>
+            <div class="language-selector">
+                <label for="language">Select Language:</label>
+                <select id="language">
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="es-ES">Spanish</option>
+                    <option value="fr-FR">French</option>
+                    <option value="de-DE">German</option>
+                    <option value="it-IT">Italian</option>
+                    <option value="pt-BR">Portuguese</option>
+                    <option value="ja-JP">Japanese</option>
+                    <option value="ko-KR">Korean</option>
+                    <option value="zh-CN">Chinese (Simplified)</option>
+                </select>
+            </div>
+            <div class="status">
+                <p id="status-text">Ready to record</p>
+            </div>
+            <div class="text-output">
+                <textarea id="text-output" placeholder="Your speech will appear here... (Click to edit when not recording)" readonly></textarea>
+                <div class="edit-hint">Click text to edit when not recording</div>
+            </div>
+        </div>
+        <div class="saved-transcriptions">
+            <h2>Saved Transcriptions</h2>
+            <ul id="saved-list">
+                <li class="no-items">No saved transcriptions found</li>
+            </ul>
+        </div>
+        <div class="info">
+            <p>Click "Start Recording" and speak into your microphone. Your speech will be converted to text in real-time.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
